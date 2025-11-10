@@ -1,0 +1,808 @@
+Understood — ONLY technical web-development Q&A (no finance/domain/exam context).
+
+⸻
+
+✅ VIVA PREP — PURE WEB DEVELOPMENT (HTML, CSS, Bootstrap Dashboard)
+
+📌 Project:
+
+A responsive admin dashboard web page with a sidebar and statistic cards using HTML, CSS, Bootstrap.
+
+⸻
+
+🔹 Project Flow (Technical)
+	1.	Plan layout: Sidebar + top bar + content area using Bootstrap grid.
+	2.	Create HTML structure: Header, sidebar (nav), main content section.
+	3.	Apply Bootstrap grid system: container-fluid, row, col-*.
+	4.	Sidebar: Bootstrap classes + flex utilities for vertical navigation.
+	5.	Statistic cards: Bootstrap card component + responsive columns.
+	6.	Responsiveness: Breakpoints (col-12, col-sm-6, col-lg-3).
+	7.	Custom CSS: Minor styling (colors, spacing, hover effects).
+	8.	Testing: Different screen sizes using browser dev tools.
+
+⸻
+
+💡 Viva Questions & Answers (Concise Technical Points)
+
+⸻
+
+HTML Concepts
+	1.	What role does HTML play in this project?
+	•	Defines structure of the dashboard: sidebar, navbar, card sections.
+	2.	Which semantic tags did you use? Why?
+	•	<nav>, <header>, <main> → improves structure, accessibility, SEO.
+	3.	What is the purpose of <div> in layout building?
+	•	Used as container blocks to group elements and apply Bootstrap classes.
+
+⸻
+
+CSS Concepts
+	4.	Why use external CSS instead of inline?
+	•	Better maintainability, reusability, separation of concerns.
+	5.	What custom CSS did you write?
+	•	Sidebar width, card spacing, colors, hover effects.
+	6.	What are CSS media queries? Did you use them?
+	•	Yes (optional), but responsiveness mostly handled by Bootstrap.
+
+⸻
+
+Bootstrap Concepts
+	7.	Why choose Bootstrap?
+	•	Faster development, responsive grid system, ready-made components.
+	8.	What is the Bootstrap grid system?
+	•	A 12-column responsive layout that adapts to breakpoints (sm, md, lg, xl).
+	9.	How did you make the dashboard responsive?
+	•	Using col-12, col-sm-6, col-lg-3 for cards so they stack differently per screen size.
+	10.	Explain Bootstrap containers.
+
+	•	container-fluid used to make the layout take full width of the screen.
+
+	11.	How did you create cards in Bootstrap?
+
+	•	Using the Bootstrap .card class for uniform styling.
+
+	12.	How did you create the sidebar?
+
+	•	Using .d-flex, .flex-column, .vh-100 for vertical layout.
+
+	13.	How does Bootstrap handle spacing?
+
+	•	With utility classes (mt-3, p-4, gap-3).
+
+⸻
+
+Responsive UI/UX
+	14.	How does the sidebar behave on small screens?
+
+	•	Collapses or shifts on top based on Bootstrap breakpoints.
+
+	15.	How did you ensure mobile usability?
+
+	•	Cards auto-wrap, sidebar becomes collapsible, text scales properly.
+
+⸻
+
+Performance & Optimization
+	16.	Why use Bootstrap CDN?
+
+	•	Faster load time, browser caching, no local setup required.
+
+	17.	How do you optimize asset loading?
+
+	•	Minimized CSS, used Bootstrap classes instead of heavy custom CSS.
+
+⸻
+
+General Web Development Concepts
+	18.	Difference between class and id in HTML?
+
+	•	class is reusable; id is unique.
+
+	19.	What is responsive design?
+
+	•	A layout that adapts to different screen sizes automatically.
+
+	20.	Explain flexbox vs. grid in layout.
+
+	•	Flexbox → One-dimensional layout
+	•	Grid (Bootstrap) → Two-dimensional (rows + columns)
+
+	21.	Difference between block, inline, and inline-block elements.
+
+	•	Block: New line + full width
+	•	Inline: No new line, width only content
+	•	Inline-block: Inline + can set width/height
+
+⸻
+
+Accessibility Basics
+	22.	How did you improve accessibility?
+
+	•	Used semantic tags, aria-labels on nav items, proper heading hierarchy.
+
+⸻
+
+Version Control (optional bonus)
+	23.	How would you deploy this project?
+
+	•	Push to GitHub → Enable GitHub Pages → Hosted as static site.
+
+⸻
+
+Super Short Summary (1 line answer for viva)
+
+“I used HTML for structure, Bootstrap for responsive layout and cards, and CSS for visual styling. The sidebar uses flexbox, and the dashboard uses the Bootstrap grid to make the cards responsive.”
+
+⸻
+
+If you want, I can also give you a 2-minute final viva pitch you can say confidently in front of teachers.
+
+Just say: “Give final viva pitch.”
+
+
+
+
+
+
+
+Got it — no code. Here’s a crisp, implementation blueprint you can follow or present in a viva to build:
+
+Goal
+
+Collect user registration data, store it in an array + localStorage, POST via AJAX (fetch/XHR) to a server, then show a list on a new page.
+
+High-Level Flow
+	1.	User fills form → client-side validation.
+	2.	Normalize data (trim, lowercase email, hash/obfuscate password client-side only if required).
+	3.	Append to in-memory array and persist to localStorage (stringified JSON).
+	4.	AJAX POST the payload to the server endpoint (JSON).
+	5.	Handle server response (success/failure).
+	6.	Redirect to “List” page.
+	7.	List page loads → reads users from localStorage (or fetches from API) → renders a tabular/list view.
+
+Data Model (Client)
+	•	Key in localStorage: users
+	•	Type: JSON stringified array of objects.
+	•	User object fields (example):
+	•	id (UUID/timestamp)
+	•	fullName (string)
+	•	email (lowercased)
+	•	phone (string, E.164 preferable)
+	•	role (string; optional)
+	•	createdAt (ISO string)
+	•	status (e.g., "pending" | "active")
+	•	meta (object; optional)
+
+Passwords should not be stored in localStorage in production. If this is academic, store a placeholder flag only.
+
+Validation Rules (Client)
+	•	Required: fullName, email, password (for demo), phone (optional).
+	•	Email: basic pattern + uniqueness check against local list.
+	•	Password: min length (e.g., 6), no spaces; confirm match if you have two fields.
+	•	Phone: digits only, length 10–15 (or lib-based E.164 check).
+	•	Trim & normalize all fields before save/post.
+
+localStorage Logic
+	•	Read: parse localStorage.getItem('users') || '[]'.
+	•	Append: push the new user object to the array.
+	•	Write: setItem('users', JSON.stringify(array)).
+	•	Idempotency: prevent duplicates by email.
+
+AJAX POST (Contract)
+	•	Endpoint: /api/users (example).
+	•	Method: POST.
+	•	Headers: Content-Type: application/json.
+	•	Body: JSON user object (omit raw password in real apps; send hashed or tokenized).
+	•	Success (201/200): returns created user with server id and timestamps.
+	•	Failure (4xx/5xx): returns { error: string }.
+	•	Client handling:
+	•	On 2xx: proceed to list page.
+	•	On 409 (conflict): show “email exists”.
+	•	On 422 (validation): display field-wise errors.
+	•	On network error: show retry UI and keep localStorage copy.
+
+New Page: Data Listing
+	•	Data source: Prefer localStorage for this assignment; optionally re-fetch from API.
+	•	Transform: map user objects to rows/cards (name, email, phone, createdAt, status).
+	•	Sorting: newest first (by createdAt or id time).
+	•	Empty state: “No users yet.”
+	•	Pagination (optional): client-side slice (e.g., 10 per page).
+	•	Search/Filter (optional): by name/email/role.
+
+Edge Cases & Error Handling
+	•	localStorage unavailable (private mode): fall back to in-memory array; warn user.
+	•	Corrupt localStorage JSON: reset to [] with a one-time notice.
+	•	Duplicate email: block save; highlight field.
+	•	Slow network: show loading spinner and allow cancel.
+	•	Server returns 500: keep local copy; allow retry later.
+
+Security Notes (important for viva)
+	•	Do not store plaintext passwords in localStorage.
+	•	Sanitize all user-facing text before rendering (prevent DOM injection).
+	•	Use HTTPS for the POST request.
+	•	CSRF is less relevant for pure JSON APIs with tokens, but server should still validate origin/auth.
+	•	Rate limiting & server-side validation are mandatory on the backend (even if client validates).
+
+Testing Checklist
+	•	Valid form submission stores in array + localStorage and POSTs once.
+	•	Invalid email blocks submission; shows message.
+	•	Duplicate email rejected; message shown.
+	•	Network down: local save ok; POST fails; message + retry.
+	•	List page shows accurate count, sorted correctly.
+	•	Refresh on list page persists data (localStorage).
+	•	Mobile: forms and list are usable at small widths.
+
+Performance Tips
+	•	Batch writes to localStorage (write once per submit).
+	•	Defer heavy operations until after the POST resolves.
+	•	Avoid large images/fonts on these pages.
+
+Optional Enhancements
+	•	UUID via crypto API for id.
+	•	Form autosave to localStorage draft (cleared on submit).
+	•	Toast notifications for success/error.
+	•	Export/Import users as JSON for testing.
+
+Viva Q&A (concise, technical)
+	1.	Why localStorage over sessionStorage?
+
+	•	Persists across tabs and browser sessions; sessionStorage clears on tab close.
+
+	2.	Why stringify before saving?
+
+	•	localStorage only stores strings; JSON ensures structured data preservation.
+
+	3.	How do you prevent duplicate users?
+
+	•	Check existing array by normalized email before push and before POST.
+
+	4.	What is AJAX here?
+
+	•	Asynchronous HTTP POST sending JSON to server without page reload.
+
+	5.	What happens if POST fails?
+
+	•	Keep local copy, notify user, allow manual retry; optionally mark syncStatus: "failed".
+
+	6.	How do you handle validation?
+
+	•	Client-side checks prior to save/POST; server revalidates and returns 4xx with messages.
+
+	7.	How does the list page get data?
+
+	•	Reads users from localStorage on load; renders; optional server fetch to refresh.
+
+	8.	Why avoid storing passwords in localStorage?
+
+	•	Accessible by JS; risk if XSS occurs; instead, handle on server with hashing.
+
+	9.	How do you manage state between pages?
+
+	•	localStorage as a shared persistence layer; optional query flags for UX messages.
+
+	10.	How do you keep UI responsive during network calls?
+
+	•	Disable submit button, show spinner, re-enable after response or timeout.
+
+⸻
+
+If you want, I can turn this into a one-page implementation checklist you can print for your bench during practicals—still no code.
+
+
+
+
+Awesome—here’s a tight, practical, command-first guide for your Assignment 3.
+(Keeping it purely technical. Minimal talk, maximum steps. No app code.)
+
+⸻
+
+(a) GitHub + Git: create repo & push code
+
+0) One-time setup
+	•	Install Git; set identity:
+	•	git --version
+	•	git config --global user.name "Your Name"
+	•	git config --global user.email "you@example.com"
+
+1) Create a repo on GitHub
+	•	On GitHub: New repository → note the HTTPS or SSH URL (no README for clean push).
+
+2) Initialize local project & first commit
+	•	cd <your-project-folder>
+	•	git init
+	•	git status
+	•	git add .
+	•	git commit -m "Initial commit"
+
+3) Connect remote & push (HTTPS)
+	•	git remote add origin https://github.com/<user>/<repo>.git
+	•	git branch -M main
+	•	git push -u origin main
+
+If prompted: use your personal access token as password (HTTPS).
+
+(Optional) Connect via SSH
+	•	Generate & add key to GitHub:
+	•	ssh-keygen -t ed25519 -C "you@example.com"
+	•	Add ~/.ssh/id_ed25519.pub to GitHub → SSH keys
+	•	Switch remote:
+	•	git remote set-url origin git@github.com:<user>/<repo>.git
+	•	git push -u origin main
+
+4) Ongoing workflow
+	•	git add -A
+	•	git commit -m "feat: <message>"
+	•	git push
+
+⸻
+
+(b) Docker Container Environment
+
+Option 1: General (Docker Desktop — macOS/Windows/Linux)
+	•	Install Docker Desktop → verify:
+	•	docker --version
+	•	docker run hello-world
+
+Option 2: NVIDIA Docker (Linux with NVIDIA GPU)
+
+Requires NVIDIA driver installed on host.
+
+	1.	Install toolkit
+
+	•	distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+	•	curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit.gpg
+	•	curl -fsSL https://nvidia.github.io/libnvidia-container/$distribution/libnvidia-container.list | \ sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit.gpg] https://#g' | \ sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+	•	sudo apt update && sudo apt install -y nvidia-container-toolkit
+
+	2.	Configure Docker runtime
+
+	•	sudo nvidia-ctk runtime configure --runtime=docker
+	•	sudo systemctl restart docker
+
+	3.	Test GPU in container
+
+	•	docker run --rm --gpus all nvidia/cuda:12.3.2-base-ubuntu22.04 nvidia-smi
+
+On macOS (Apple Silicon/Intel): no native NVIDIA GPU pass-through; use regular Docker Desktop.
+
+⸻
+
+(c) Angular app: Register, Login, Profile (show user data)
+
+0) Prereqs
+	•	Node.js LTS installed: node -v / npm -v
+	•	Angular CLI: npm i -g @angular/cli → ng version
+
+1) Create workspace & app
+	•	ng new user-auth-app --routing --style=scss
+	•	cd user-auth-app
+	•	Run dev server: ng serve -o
+
+2) Generate building blocks
+	•	Components:
+	•	ng g c auth/register
+	•	ng g c auth/login
+	•	ng g c profile
+	•	ng g c layout/navbar (optional)
+	•	Services:
+	•	ng g s core/auth
+	•	ng g s core/user
+	•	Guard:
+	•	ng g g core/auth
+	•	Models (optional):
+	•	ng g interface shared/models/user
+	•	ng g interface shared/models/auth-response
+
+3) Routing (high level)
+	•	Public routes: /register, /login
+	•	Protected route: /profile (guarded)
+	•	Add guard to profile route; redirect unauthenticated users to /login.
+
+4) Forms & validation (high level)
+	•	Use ReactiveFormsModule.
+	•	Register form: name, email, password, confirmPassword.
+	•	Login form: email, password.
+	•	Client validations: required, email format, min length, match passwords.
+
+5) Auth flow (minimal, client-side demo or API)
+	•	On successful register/login:
+	•	Save accessToken (or demo token) + user to localStorage.
+	•	Example keys: auth_token, auth_user.
+	•	On logout:
+	•	Clear auth keys; navigate to /login.
+
+6) Profile component (data display)
+	•	On init: read auth_user from localStorage or call GET /me.
+	•	Display: name, email, joined date; show “Edit” button (optional).
+
+7) HTTP integration
+	•	Import HttpClientModule.
+	•	Service endpoints (example):
+	•	POST /api/register → returns { user, token }
+	•	POST /api/login → returns { user, token }
+	•	GET /api/me with Authorization: Bearer <token>
+	•	Attach token via HTTP interceptor (optional):
+	•	Add Authorization header for protected calls.
+
+8) Guard logic (succinct)
+	•	canActivate:
+	•	If auth_token exists → allow.
+	•	Else → navigate to /login.
+
+9) Local dev backend options (pick one)
+	•	json-server + jwt mock, or
+	•	Express mock API, or
+	•	Firebase Auth (quick cloud), or
+	•	Supabase Auth (quick cloud).
+
+For a marks-oriented demo, you can simulate success and store to localStorage while keeping the HTTP service API clean for later swap.
+
+10) Environment & security (basics)
+	•	Use environment.ts for apiBaseUrl.
+	•	Never commit real secrets.
+	•	Add .gitignore (Angular CLI provides it).
+
+11) Testing the flows
+	•	Register → expect token + user stored → redirect to /profile.
+	•	Reload /profile → guard allows; data shown from storage/API.
+	•	Logout → storage cleared → guard blocks; redirect to /login.
+	•	Invalid login → show error message; do not store anything.
+
+12) Build & ship
+	•	Prod build: ng build
+	•	Static deploy (if purely front-end): host dist/ on any static host (e.g., GitHub Pages, Netlify).
+	•	With API: host front-end separately and point apiBaseUrl to backend.
+
+⸻
+
+Quick Demo Checklist (what to show in viva)
+	1.	ng serve running; show routes /register, /login, /profile.
+	2.	Register a user → show localStorage keys present.
+	3.	Navigate to /profile → user data visible.
+	4.	Logout → try /profile → redirected to /login.
+	5.	git log shows clean commits; git remote -v shows GitHub; repo visible online.
+	6.	(If Linux + NVIDIA) docker run --gpus all ... nvidia-smi shows GPU inside container.
+
+⸻
+
+Common Pitfalls to avoid (fast)
+	•	Forgetting to enable routing or guard on /profile.
+	•	Not importing ReactiveFormsModule / HttpClientModule.
+	•	Storing sensitive data (avoid; only demo tokens in local).
+	•	Pushing dist/ or secrets to Git (check .gitignore).
+	•	On macOS: attempting NVIDIA Docker (not supported).
+
+If you want, I can condense this into a one-page printable checklist or a Git + Angular command sheet (still no app code).
+
+
+
+
+Perfect. Here’s a clean, viva-ready technical plan (no app code) with exact steps, commands, API design, and test plan.
+
+⸻
+
+A) Node.js app that serves a static website
+
+1) Project setup
+	•	mkdir node-static-app && cd node-static-app
+	•	npm init -y
+	•	npm i express compression helmet morgan
+	•	Create folders: public/ (put your static website files here), src/, logs/
+	•	Environment vars (example):
+	•	PORT=3000, NODE_ENV=development
+
+2) Static hosting (what you configure)
+	•	Use Express:
+	•	Security headers: helmet
+	•	Gzip/br compression: compression
+	•	Request logs: morgan
+	•	Static middleware: serve public/ at / (index.html auto-served)
+	•	Health check route: GET /health → returns {"status":"ok"}
+
+3) NPM scripts
+	•	"start": "node src/server.js"
+	•	"dev": "nodemon src/server.js"
+
+4) Run & verify
+	•	npm run dev
+	•	Open http://localhost:3000 → should render public/index.html
+	•	curl http://localhost:3000/health → {"status":"ok"}
+
+5) Production notes
+	•	Set NODE_ENV=production
+	•	Reverse proxy (optional): Nginx in front
+	•	Ensure cache headers for static assets
+
+⸻
+
+B) Four APIs (CRUD) with Node.js, Express.js, MongoDB for Assignment 3.C “User”
+
+Entity: User (from Assignment 3c — register/login/profile).
+We will implement Create, Read, Update, Delete. Auth endpoints (login/me) are optional but recommended.
+
+1) Tech & packages
+	•	npm i express mongoose zod bcrypt jsonwebtoken cors dotenv
+	•	Optional: npm i -D nodemon (dev)
+	•	MongoDB:
+	•	Local service OR Docker:
+docker run -d --name mongo -p 27017:27017 -v mongo_data:/data/db mongo:7
+	•	ENV:
+	•	MONGODB_URI=mongodb://localhost:27017/assignment4
+	•	JWT_SECRET=change_me
+	•	PORT=3000
+
+2) Project structure (suggested)
+
+node-static-app/
+├─ public/                 # static site
+├─ src/
+│  ├─ server.js            # app bootstrap (express listen)
+│  ├─ app.js               # middleware, routes mount
+│  ├─ config/
+│  │  └─ db.js             # mongoose connect
+│  ├─ models/
+│  │  └─ User.js           # schema (email unique, passwordHash, etc.)
+│  ├─ routes/
+│  │  └─ users.routes.js   # CRUD endpoints
+│  ├─ controllers/
+│  │  └─ users.controller.js
+│  ├─ middleware/
+│  │  ├─ auth.js           # JWT verify (optional)
+│  │  └─ error.js          # error handler
+│  └─ utils/
+│     └─ responses.js      # success/error helpers
+├─ logs/
+└─ .env
+
+3) Data model (User)
+	•	Fields:
+	•	_id (ObjectId)
+	•	name (string, required, trimmed)
+	•	email (string, required, unique, lowercase)
+	•	passwordHash (string, required) — store hash, not plaintext
+	•	phone (string, optional)
+	•	role (enum: user|admin, default user)
+	•	createdAt, updatedAt (timestamps)
+	•	Indexes:
+	•	email: 1 unique
+
+4) Input validation (client & server)
+	•	Use Zod (or Joi):
+	•	Create: name min 2, valid email, password min 6 (hash before save)
+	•	Update: allow partial; re-validate modified fields
+	•	Reject duplicates: 409 Conflict on existing email
+
+5) CRUD API design (the 4 required APIs)
+
+1) Create User
+	•	Method: POST /api/users
+	•	Request (JSON):
+
+{ "name":"Jane Doe", "email":"jane@example.com", "password":"secret123", "phone":"+919999999999", "role":"user" }
+
+
+	•	Process:
+	•	Validate → check email exists → hash password → save
+	•	Response (201):
+
+{ "id":"<ObjectId>", "name":"Jane Doe", "email":"jane@example.com", "phone":"+919999999999", "role":"user", "createdAt":"..." }
+
+
+	•	Errors: 400 (validation), 409 (email exists)
+
+2) Read User (by id)  (and optional list)
+	•	Method: GET /api/users/:id
+	•	Response (200):
+
+{ "id":"<ObjectId>", "name":"Jane Doe", "email":"jane@example.com", "phone":"+919...", "role":"user", "createdAt":"..." }
+
+
+	•	Errors: 404 (not found), 400 (invalid id)
+
+Optional list: GET /api/users?limit=10&page=1&search=jane&role=user&sort=-createdAt
+
+3) Update User
+	•	Method: PUT /api/users/:id (full) or PATCH /api/users/:id (partial)
+	•	Request (JSON) (example):
+
+{ "name":"Jane A. Doe", "phone":"+911234567890" }
+
+
+	•	Process:
+	•	Validate, prevent email collision on change, re-hash if password provided
+	•	Response (200):
+
+{ "id":"<ObjectId>", "name":"Jane A. Doe", "email":"jane@example.com", "phone":"+911234567890", "role":"user", "updatedAt":"..." }
+
+
+	•	Errors: 400 (validation), 404 (not found), 409 (email exists)
+
+4) Delete User
+	•	Method: DELETE /api/users/:id
+	•	Response (200):
+
+{ "deleted": true, "id":"<ObjectId>" }
+
+
+	•	Errors: 404 (not found), 400 (invalid id)
+
+6) (Recommended) Auth endpoints aligned with Assignment 3.C
+	•	Login: POST /api/auth/login
+Request: { "email":"...", "password":"..." }
+Response: { "token":"<jwt>", "user": { "id": "...", "name": "...", "email": "..." } }
+	•	On login, compare password with stored bcrypt hash
+	•	Profile (me): GET /api/me (JWT required)
+	•	Header: Authorization: Bearer <token>
+	•	Returns current user
+
+7) Middleware
+	•	CORS: enable for your front-end origin
+	•	Auth: verify JWT (for protected routes like GET/PUT/DELETE on users if required)
+	•	Error handler: centralized try/catch forwarding and JSON error format
+	•	Logging: morgan to logs/access.log
+
+8) Status codes & error format
+	•	201 Created (create), 200 OK (read/update/delete)
+	•	400 Bad Request (validation), 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 500 Server Error
+	•	Error JSON:
+
+{ "error": "ValidationError", "message": "email is required", "details": { "email": "Invalid email" } }
+
+
+
+9) Security checklist
+	•	Hash passwords with bcrypt (e.g., 10–12 salt rounds)
+	•	Never return passwordHash in responses
+	•	JWT with strong JWT_SECRET, short expiry (e.g., 15m–1h), refresh strategy optional
+	•	Helmet for headers, rate limiting for auth endpoints
+	•	Validate all inputs (Zod/Joi), sanitize outputs
+	•	Unique email index enforced in DB
+
+10) Local testing (Postman / curl)
+
+Create
+
+curl -X POST http://localhost:3000/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Jane Doe","email":"jane@example.com","password":"secret123","phone":"+919999999999"}'
+
+Read
+
+curl http://localhost:3000/api/users/<id>
+
+Update
+
+curl -X PATCH http://localhost:3000/api/users/<id> \
+  -H "Content-Type: application/json" \
+  -d '{"phone":"+911234567890"}'
+
+Delete
+
+curl -X DELETE http://localhost:3000/api/users/<id>
+
+Login (optional)
+
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"jane@example.com","password":"secret123"}'
+
+Me (optional)
+
+curl http://localhost:3000/api/me -H "Authorization: Bearer <token>"
+
+11) DB checks (Mongo shell quickies)
+	•	Start shell: mongosh "mongodb://localhost:27017/assignment4"
+	•	Count users: db.users.countDocuments()
+	•	Ensure index: db.users.getIndexes()
+
+12) Deployment notes
+	•	Use environment variables in production (no secrets in repo)
+	•	Health checks for process managers (PM2) or containers
+	•	Backups for Mongo (volume snapshots if Docker)
+
+⸻
+
+Viva Q&A (concise)
+	1.	How do you serve a static website with Node/Express?
+— Use express.static to map public/ to /, apply gzip and security headers.
+	2.	Why MongoDB for this use case?
+— Flexible schema for user profiles, easy indexing on email, JSON-like docs.
+	3.	How do you guarantee unique emails?
+— DB-level unique index on email + conflict handling (409) in service layer.
+	4.	Where do you store passwords?
+— Store only bcrypt hashes, never plaintext; compare on login.
+	5.	What are the four CRUD endpoints?
+— POST /api/users, GET /api/users/:id, PATCH/PUT /api/users/:id, DELETE /api/users/:id.
+	6.	How do you secure protected routes?
+— JWT auth middleware reading Authorization: Bearer <token>; verify signature & expiry.
+	7.	How do you validate input?
+— Schema validation (Zod/Joi) for all payloads; return 400 with details.
+	8.	Common status codes used?
+— 201, 200, 400, 401, 403, 404, 409, 500.
+	9.	How do you structure the project?
+— Separation of concerns: routes/, controllers/, models/, middleware/, config/.
+	10.	How do you test without a front-end?
+— Postman/cURL for endpoints; check DB state via mongosh.
+
+⸻
+
+If you want, I can turn this into a single-page printable checklist or add a minimal Postman collection JSON you can import.
+
+
+✅ Assignment 5 — Viva / Theory (Short + Technical)
+
+Task:
+Create a simple mobile website using jQuery Mobile.
+
+⸻
+
+🔹 What is jQuery Mobile?
+	•	A touch-optimized web framework built on jQuery.
+	•	Used to build mobile-friendly UI with minimal custom CSS/JS.
+	•	Provides pre-built components like buttons, navbars, lists, and dialogs.
+
+⸻
+
+🔹 Key Features
+	•	Responsive for all mobile devices.
+	•	Themable (ThemeRoller).
+	•	Supports single-page application structure using data-role attributes.
+
+⸻
+
+🔹 How it works (core concept)
+	•	You include:
+	•	jQuery library
+	•	jQuery Mobile library
+	•	jQuery Mobile CSS
+	•	UI is created using HTML attributes like:
+	•	data-role="page"
+	•	data-role="header"
+	•	data-role="content"
+	•	data-role="footer"
+
+⸻
+
+🔹 Page Flow (what you build)
+	1.	Create an HTML file.
+	2.	Include jQuery + jQuery Mobile CDN links.
+	3.	Add pages inside the same HTML file using:
+	•	Page 1 → Home / Welcome
+	•	Page 2 → About / Form / Contact
+	4.	Add navigation (links between pages).
+
+⸻
+
+🔹 Advantages
+
+Feature	Benefit
+data-role attributes	Rapid UI development
+Built-in styles	No custom CSS required
+Multi-page in one file	Faster navigation
+Touch-friendly interactions	Better UX on mobile
+
+
+⸻
+
+🔹 Viva Questions
+
+Question	Short Answer
+Why jQuery Mobile?	Makes mobile UI fast without CSS/JS complexity.
+What is a multi-page template?	Multiple screens inside one HTML using data-role="page".
+Difference between jQuery and jQuery Mobile?	jQuery = logic; jQuery Mobile = UI framework for touch apps.
+How to navigate between pages?	Use anchor links: <a href="#page2">Go to Page 2</a>.
+
+
+⸻
+
+🔹 Testing
+	•	Run on browser → device toolbar / mobile view (Ctrl+Shift+M).
+	•	Ensure touch responsiveness.
+
+⸻
+
+If you need:
+✅ A viva-ready verbal explanation
+✅ A one-page “submission explanation” PDF text
+
+Just ask: “Give viva explanation PDF text.”
